@@ -1,0 +1,23 @@
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block sensitive files and folders
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+    RewriteRule ^(config|vendor|storage|logs|node_modules)(/|$) - [F,L,NC]
+
+    <FilesMatch "(^\.env|\.sql$|\.log$|\.bak$|composer\.(json|lock)$)">
+        Require all denied
+    </FilesMatch>
+
+    # Serve existing files and directories normally
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Route public pages to the public folder
+    RewriteRule ^(book|about-us|contact-us|gallery|ads|updates|login|register|my-bookings|logout)\.php$ public/$1.php [L,NC]
+</IfModule>
